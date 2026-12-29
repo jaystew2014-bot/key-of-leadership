@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="description" content="A Band Director's Texas Journey, by Jaylon M. Stewart">
+<meta property="og:title" content="In the Key of Leadership">
+<meta property="og:description" content="A Band Director's Texas Journey, by Jaylon M. Stewart">
+<title>In the Key of Leadership</title>
+<meta name="claude:search" content="A 202-page life-story photo book shown as a page-turning flip book. Readers turn pages by tapping, swiping or using the arrow keys, jump to a chapter, drag a slider, zoom in on photos, and play videos. Dark green stage with gold controls, two facing pages on a computer and one page on a phone. Also a digital photo album, online book or memoir reader.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14211b;--deep:#0c1511;--ink:#f3ead6;--gold:#d9b568;--line:#3b4a40}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+select{background:var(--deep)}
+button:hover:not(:disabled){border-color:var(--gold)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:10px 16px}
+h1{font:600 20px/1.2 Lora,Georgia,serif;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){header{flex-wrap:wrap;padding:8px 12px}h1{flex-basis:100%;font-size:18px}#chap{flex:1}}
+</style>
+<header>
+  <h1>In the Key of Leadership</h1>
+  <select id="chap" aria-label="Go to a chapter"></select>
+  <button id="zoom">Zoom</button>
+  <button id="full">Full screen</button>
+</header>
+
+<style>
+#stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#24392f,var(--bg) 70%);perspective:2600px;touch-action:pan-y pinch-zoom}
+#book{position:relative;transition:transform .7s ease;transform-style:preserve-3d}
+.pg{position:absolute;top:0;height:100%;background:#f6f1e7 center/100% 100% no-repeat;box-shadow:0 14px 40px #0008}
+.pg[hidden]{display:none}
+.play{position:absolute;right:4%;top:3%;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:0;border-radius:22px;background:var(--gold);color:#14211b;font:500 15px Inter,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0007}
+[aria-label="Page 118"] .play{right:auto;left:7%;top:4%}
+.play::before{content:"";border:7px solid transparent;border-left:11px solid;border-right:0}
+.two #L{left:0;width:50%}.two #R{left:50%;width:50%}
+.two #L::after,.two #R::after{content:"";position:absolute;inset:0;pointer-events:none}
+.two #L::after{background:linear-gradient(to left,#0004,#0000 9%)}
+.two #R::after{background:linear-gradient(to right,#0004,#0000 9%)}
+.one #L{display:none}.one #R{left:0;width:100%}
+#leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:left center;z-index:5}
+#leaf[hidden]{display:none}
+.two #leaf{left:50%;width:50%}.one #leaf{left:0;width:100%}
+#leaf i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6f1e7 center/100% 100% no-repeat}
+#leaf i+i{transform:rotateY(180deg)}
+#wait{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:14px;opacity:0;transition:opacity .3s .4s}
+#wait.on{opacity:1}
+</style>
+<main id="stage" aria-label="Book. Tap the right side to turn forward, the left side to turn back.">
+  <div id="book" class="two">
+    <div class="pg" id="L" role="img"></div>
+    <div class="pg" id="R" role="img"></div>
+    <div id="leaf" hidden><i></i><i></i></div>
+  </div>
+  <div id="wait" role="status">Turning the page…</div>
+</main>
+
+<style>
+footer{display:flex;align-items:center;gap:12px;padding:10px 16px 14px;max-width:1000px;width:100%;margin:auto;flex:none}
+#at{flex:1;accent-color:var(--gold);height:44px}
+#no{min-width:112px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}
+@media(max-width:560px){footer{padding:6px 12px 12px;gap:8px;flex-wrap:wrap}#at{order:-1;flex-basis:100%;height:32px}#no{flex:1}}
+#big{position:fixed;inset:0;z-index:20;background:var(--deep);overflow:auto;display:none}
+#big.on{display:block}
+#big img{display:block;margin:0 auto;width:min(1402px,220vw);max-width:none}
+#film{position:fixed;inset:0;z-index:30;background:#070d0aee;display:none;place-items:center}
+#film.on{display:grid}
+#film video{width:min(94vw,1000px);max-height:82vh;background:#000}
+#film iframe{width:min(94vw,420px);height:min(82vh,746px);border:0;background:#000}
+#film p{margin:10px 0 0;text-align:center}#film p a{color:var(--gold)}
+#cut,#shut{position:fixed;top:12px;right:16px;z-index:21;background:var(--deep)}
+</style>
+<footer>
+  <button id="prev">Back</button>
+  <input type="range" id="at" min="1" max="202" value="1" aria-label="Page">
+  <span id="no" aria-live="polite"></span>
+  <button id="next">Next</button>
+</footer>
+<div id="big" role="dialog" aria-label="Zoomed page"><button id="shut">Close</button><div id="bigs"></div></div>
+<div id="film" role="dialog" aria-label="Video"><button id="cut">Close</button><div id="reel"></div></div>
+
+<script>
+{
+const N=202, $=i=>document.getElementById(i), book=$('book'), stage=$('stage'), leaf=$('leaf'), [front,back]=leaf.children;
+const chapters=[[1,'Cover'],[3,'Contents'],[5,'High School'],[18,'College Years'],[44,'Student Teaching'],[52,'Early Career, Chapel Hill'],[106,'Lindale Band Director'],[153,'Community and Church'],[160,'Family and Personal'],[194,'Honors and Credentials'],[198,'Milestones']];
+// Videos: a file plays inside the book. A Facebook reel plays here where the host allows it, and opens on Facebook where it does not.
+const links={81:{file:'toty.mp4',name:'Chapel Hill ISD Teacher of the Year'},116:{reel:'531693163022100',name:'State send-off, October 2024'},118:{reel:'908284404104858',name:'State contest, October 29, 2024'}};
+const embeds=location.hostname.endsWith('.github.io');
+const src=n=>`p/${String(n).padStart(3,'0')}.webp`, ok=n=>n>=1&&n<=N, cache={};
+let cur=1, two=true, busy=false;
+
+$('chap').innerHTML=chapters.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+const load=n=>ok(n)?cache[n]??=new Promise(r=>{const i=new Image;i.onload=()=>i.decode().then(r,r);i.onerror=()=>{delete cache[n];r()};i.src=src(n)}):0;
+const paint=(e,n)=>{e.hidden=!ok(n);e.style.backgroundImage=ok(n)?`url(${src(n)})`:'none';
+  if(e===$('L')||e===$('R')){e.setAttribute('aria-label',ok(n)?`Page ${n}`:'');
+    const v=links[n], u=v?.reel&&`https://www.facebook.com/reel/${v.reel}`;
+    e.innerHTML=!v?'':u&&!embeds?`<a class="play" href="${u}" target="_blank" rel="noopener">Watch the video</a>`:`<button class="play" data-v="${n}">Play the video</button>`}};
+// In two-page view the left page is even. Page 1 stands alone, and so does the last page.
+const left=n=>n-n%2, pair=n=>two?[left(n),left(n)+1]:[0,n], step=()=>two?2:1;
+const shift=n=>{const[a,b]=pair(n);book.style.transform=two?`translateX(${!ok(a)?-25:!ok(b)?25:0}%)`:''};
+
+function show(n){
+  const[a,b]=pair(n); paint($('L'),a); paint($('R'),b); shift(n);
+  $('at').value=n; const s=[a,b].filter(ok); $('no').textContent=(s.length>1?`${a}–${b}`:s[0])+` of ${N}`;
+  $('prev').disabled=s[0]===1; $('next').disabled=s.at(-1)===N;
+  $('chap').value=chapters.filter(c=>c[0]<=s.at(-1)).at(-1)[0];
+  try{localStorage.setItem('book-page',n)}catch{}
+  for(let i=1;i<=4;i++){load(s.at(-1)+i);load(s[0]-i)}
+}
+async function go(n){
+  n=Math.max(1,Math.min(N,n));
+  const from=pair(cur), to=pair(n);
+  if(busy||from[1]===to[1])return;
+  busy=true; $('wait').classList.add('on');
+  await Promise.all(to.map(load)); $('wait').classList.remove('on');
+  const fwd=n>cur, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!still){
+    if(two){
+      paint(front,fwd?from[1]:to[1]); paint(back,fwd?to[0]:from[0]);
+      fwd?paint($('R'),to[1]):paint($('L'),to[0]);
+    }else{ paint(front,fwd?from[1]:to[1]); back.hidden=false; back.style.backgroundImage='none'; if(fwd)paint($('R'),to[1]); }
+    leaf.hidden=false; shift(n);
+    const a='rotateY(0deg)', b='rotateY(-180deg)';
+    const an=leaf.animate({transform:fwd?[a,b]:[b,a]},{duration:two?750:480,easing:'cubic-bezier(.45,.05,.35,1)',fill:'both'});
+    await Promise.race([an.finished.catch(()=>{}),new Promise(r=>setTimeout(r,1200))]);
+    cur=n; show(n); await new Promise(r=>setTimeout(r,30)); leaf.hidden=true; an.cancel();
+  }else{cur=n;show(n)}
+  busy=false;
+}
+const fwd=()=>go(two?left(cur)+2:cur+1), rev=()=>go(two?Math.max(1,left(cur)-2):cur-1);
+
+function size(){
+  const w=stage.clientWidth-24, h=stage.clientHeight-24, was=two;
+  two=w>h*1.05&&w>640; book.className=two?'two':'one';
+  const r=two?17/11:8.5/11, H=Math.min(h,w/r); book.style.height=H+'px'; book.style.width=H*r+'px';
+  if(was!==two&&!busy)show(cur); else shift(cur);
+}
+$('next').onclick=fwd; $('prev').onclick=rev;
+$('at').onchange=e=>go(+e.target.value);
+$('at').oninput=e=>$('no').textContent=`Page ${e.target.value}`;
+$('chap').onchange=e=>go(+e.target.value);
+let x0=null,y0=0;
+stage.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+stage.addEventListener('pointercancel',()=>x0=null);
+stage.addEventListener('pointerup',e=>{
+  if(x0===null||e.target.closest('a,button'))return;
+  const d=e.clientX-x0, v=Math.abs(e.clientY-y0); x0=null;
+  if(Math.abs(d)>40&&Math.abs(d)>v)d<0?fwd():rev();
+  else if(Math.abs(d)<8&&v<8){const b=stage.getBoundingClientRect();e.clientX>b.left+b.width/2?fwd():rev()}
+});
+addEventListener('keydown',e=>{
+  if($('film').classList.contains('on')){if(e.key==='Escape')cut();return}
+  if($('big').classList.contains('on')){if(e.key==='Escape')shut();return}
+  if(/SELECT|INPUT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')fwd(); if(e.key==='ArrowLeft'||e.key==='PageUp')rev();
+  if(e.key==='Home')go(1); if(e.key==='End')go(N);
+});
+stage.addEventListener('click',e=>{
+  const v=links[e.target.closest('button.play')?.dataset.v]; if(!v)return;
+  $('reel').innerHTML=(v.file?`<video src="${v.file}" controls autoplay playsinline></video>`:`<iframe allow="autoplay;fullscreen;encrypted-media" allowfullscreen title="${v.name}" src="https://www.facebook.com/plugins/video.php?autoplay=1&show_text=false&href=${encodeURIComponent('https://www.facebook.com/reel/'+v.reel)}"></iframe>`)+`<p>${v.name}${v.reel?` · <a href="https://www.facebook.com/reel/${v.reel}" target="_blank" rel="noopener">Open on Facebook</a>`:''}</p>`;
+  $('film').classList.add('on'); $('cut').focus();
+});
+const cut=()=>{$('film').classList.remove('on');$('reel').innerHTML=''};
+$('cut').onclick=cut;
+const shut=()=>{$('big').classList.remove('on');$('zoom').focus()};
+$('zoom').onclick=()=>{$('bigs').innerHTML=pair(cur).filter(ok).map(n=>`<img src="${src(n)}" alt="Page ${n}">`).join('');$('big').classList.add('on');$('big').scrollTo(0,0);$('shut').focus()};
+$('shut').onclick=shut;
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{$('full').hidden=true})};
+try{const s=+localStorage.getItem('book-page');if(ok(s))cur=s}catch{}
+const ro=new ResizeObserver(size); ro.observe(stage); size(); show(cur);
+}
+</script>
+</body>
+</html>
