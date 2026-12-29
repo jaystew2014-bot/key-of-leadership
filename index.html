@@ -97,7 +97,7 @@ const N=202, $=i=>document.getElementById(i), book=$('book'), stage=$('stage'), 
 const chapters=[[1,'Cover'],[3,'Contents'],[5,'High School'],[18,'College Years'],[44,'Student Teaching'],[52,'Early Career, Chapel Hill'],[106,'Lindale Band Director'],[153,'Community and Church'],[160,'Family and Personal'],[194,'Honors and Credentials'],[198,'Milestones']];
 // Videos: a file plays inside the book. A Facebook reel plays here where the host allows it, and opens on Facebook where it does not.
 const links={81:{file:'toty.mp4',name:'Chapel Hill ISD Teacher of the Year'},116:{reel:'531693163022100',name:'State send-off, October 2024'},118:{reel:'908284404104858',name:'State contest, October 29, 2024'}};
-const embeds=location.hostname.endsWith('.github.io');
+const embeds=false; // these two reels are friends-only, so Facebook will not play them inside another site
 const src=n=>`p/${String(n).padStart(3,'0')}.webp`, ok=n=>n>=1&&n<=N, cache={};
 let cur=1, two=true, busy=false;
 
@@ -106,7 +106,7 @@ const load=n=>ok(n)?cache[n]??=new Promise(r=>{const i=new Image;i.onload=()=>i.
 const paint=(e,n)=>{e.hidden=!ok(n);e.style.backgroundImage=ok(n)?`url(${src(n)})`:'none';
   if(e===$('L')||e===$('R')){e.setAttribute('aria-label',ok(n)?`Page ${n}`:'');
     const v=links[n], u=v?.reel&&`https://www.facebook.com/reel/${v.reel}`;
-    e.innerHTML=!v?'':u&&!embeds?`<a class="play" href="${u}" target="_blank" rel="noopener">Watch the video</a>`:`<button class="play" data-v="${n}">Play the video</button>`}};
+    e.innerHTML=!v?'':u&&!embeds?`<a class="play" href="${u}" target="_blank" rel="noopener">Watch on Facebook</a>`:`<button class="play" data-v="${n}">Play the video</button>`}};
 // In two-page view the left page is even. Page 1 stands alone, and so does the last page.
 const left=n=>n-n%2, pair=n=>two?[left(n),left(n)+1]:[0,n], step=()=>two?2:1;
 const shift=n=>{const[a,b]=pair(n);book.style.transform=two?`translateX(${!ok(a)?-25:!ok(b)?25:0}%)`:''};
