@@ -80,7 +80,7 @@ footer{display:flex;align-items:center;gap:12px;padding:10px 16px 14px;max-width
 #big img{display:block;margin:0 auto;width:min(1402px,220vw);max-width:none}
 #film{position:fixed;inset:0;z-index:30;background:#070d0aee;display:none;place-items:center}
 #film.on{display:grid}
-#film video{width:min(94vw,1000px);max-height:82vh;background:#000}
+#film video{display:block;margin:auto;width:min(94vw,1000px);max-height:80vh;background:#000}
 #film iframe{display:block;width:min(94vw,1000px,125vh);aspect-ratio:16/9;border:0;background:#000}
 #film nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#film nav button[aria-pressed=true]{background:var(--gold);color:#14211b}
 #film p{margin:10px 0 0;text-align:center}
@@ -103,12 +103,12 @@ const chapters=[[1,'Cover'],[3,'Contents'],[5,'High School'],[18,'College Years'
 const links={
   66:[{drive:'1FWvo1g14lWxD2o9upqkMuyd3pCWXzt4Q',name:'How to Get Oriented to Your New Campus'}],
   70:[{drive:'106ahEghHaLEEI72JJ60VT_SfUy_NhkwJ',name:'Christmas by the fountain'},{drive:'1FFa0fd2xqM1xc1xO_HqGfaJ3x8NH73S7',name:'Christmas in the dining room'}],
-  75:[{drive:'19QqqmZmvHrhIBp4s8KiUm6OMCrggaTGS',name:'Salley Gardens, town hall performance, 2022'}],
+  75:[{file:'v/salley.mp4',name:'Salley Gardens, town hall performance, 2022'}],
   76:[{drive:'18q1LlD-a1GTeilE6zscAEu3NBPgdGKMZ',name:'Chapel Hill Junior High Teacher of the Year'}],
   81:[{file:'toty.mp4',name:'Chapel Hill ISD Teacher of the Year'}],
   97:[{drive:'1mISJ7QRs-mHdW3wHeMob4BdopLOTVVzN',name:'Arts Teaching Excellence, Middle School'}],
-  104:[{drive:'1nBtblVx3zJE8FStMzV40Tzz5MHpnQIQx',name:'Rippling Watercolors'},{drive:'16jLjqgqEITWPybuILTpF9_JNdoegUq-n',name:'The Red Cape'},{drive:'1Bmun-klY8__dqHRZ0cZJPEKA1s-mVj8k',name:'La Madre de los Gatos'}],
-  116:[{reel:'531693163022100'}],118:[{reel:'908284404104858'}]};
+  104:[{file:'v/rippling.mp4',name:'Rippling Watercolors'},{file:'v/redcape.mp4',name:'The Red Cape'},{file:'v/madre.mp4',name:'La Madre de los Gatos'}],
+  116:[{file:'v/sendoff.mp4',name:'State send-off, October 2024'}],118:[{reel:'908284404104858'}]};
 const src=n=>`p/${String(n).padStart(3,'0')}.webp`, ok=n=>n>=1&&n<=N, cache={};
 let cur=1, two=true, busy=false;
 let want=true; try{want=localStorage.getItem('book-view')!=='one'}catch{} // two facing pages unless the reader picks one
