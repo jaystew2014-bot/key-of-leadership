@@ -7,7 +7,7 @@
 <meta property="og:title" content="In the Key of Leadership">
 <meta property="og:description" content="A Band Director's Texas Journey, by Jaylon M. Stewart">
 <title>In the Key of Leadership</title>
-<meta name="claude:search" content="A 202-page life-story photo book shown as a page-turning flip book. Readers turn pages by tapping, swiping or using the arrow keys, jump to a chapter, drag a slider, zoom in on photos, and play videos. Dark green stage with gold controls, two facing pages on a computer and one page on a phone. Also a digital photo album, online book or memoir reader.">
+<meta name="claude:search" content="A 202-page life-story photo book shown as a page-turning flip book. Readers turn pages by tapping, swiping or using the arrow keys, jump to a chapter, drag a slider, zoom in on photos, and play videos. Dark green stage with gold controls, two facing pages with a button for one page at a time. Also a digital photo album, online book or memoir reader.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500&display=swap">
 <style>
@@ -28,11 +28,12 @@ button:disabled{opacity:.35;cursor:default}
 <style>
 header{display:flex;align-items:center;gap:10px;padding:10px 16px}
 h1{font:600 20px/1.2 Lora,Georgia,serif;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){header{flex-wrap:wrap;padding:8px 12px}h1{flex-basis:100%;font-size:18px}#chap{flex:1}}
+@media(max-width:700px){header{flex-wrap:wrap;gap:8px;padding:8px 12px}header button{padding:0 10px;font-size:15px}h1{flex-basis:100%;font-size:18px}#chap{flex:1}}
 </style>
 <header>
   <h1>In the Key of Leadership</h1>
   <select id="chap" aria-label="Go to a chapter"></select>
+  <button id="view">One page</button>
   <button id="zoom">Zoom</button>
   <button id="full">Full screen</button>
 </header>
@@ -44,6 +45,8 @@ h1{font:600 20px/1.2 Lora,Georgia,serif;margin:0;flex:1;white-space:nowrap;overf
 .pg[hidden]{display:none}
 .play{position:absolute;right:4%;top:3%;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:0;border-radius:22px;background:var(--gold);color:#14211b;font:500 15px Inter,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0007}
 [aria-label="Page 118"] .play{right:auto;left:7%;top:4%}
+.play b{font-weight:500}
+.tiny .play{width:44px;padding:0;justify-content:center}.tiny .play b{display:none}
 .play::before{content:"";border:7px solid transparent;border-left:11px solid;border-right:0}
 .two #L{left:0;width:50%}.two #R{left:50%;width:50%}
 .two #L::after,.two #R::after{content:"";position:absolute;inset:0;pointer-events:none}
@@ -78,8 +81,9 @@ footer{display:flex;align-items:center;gap:12px;padding:10px 16px 14px;max-width
 #film{position:fixed;inset:0;z-index:30;background:#070d0aee;display:none;place-items:center}
 #film.on{display:grid}
 #film video{width:min(94vw,1000px);max-height:82vh;background:#000}
-#film iframe{width:min(94vw,420px);height:min(82vh,746px);border:0;background:#000}
-#film p{margin:10px 0 0;text-align:center}#film p a{color:var(--gold)}
+#film iframe{display:block;width:min(94vw,1000px,125vh);aspect-ratio:16/9;border:0;background:#000}
+#film nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#film nav button[aria-pressed=true]{background:var(--gold);color:#14211b}
+#film p{margin:10px 0 0;text-align:center}
 #cut,#shut{position:fixed;top:12px;right:16px;z-index:21;background:var(--deep)}
 </style>
 <footer>
@@ -95,18 +99,26 @@ footer{display:flex;align-items:center;gap:12px;padding:10px 16px 14px;max-width
 {
 const N=202, $=i=>document.getElementById(i), book=$('book'), stage=$('stage'), leaf=$('leaf'), [front,back]=leaf.children;
 const chapters=[[1,'Cover'],[3,'Contents'],[5,'High School'],[18,'College Years'],[44,'Student Teaching'],[52,'Early Career, Chapel Hill'],[106,'Lindale Band Director'],[153,'Community and Church'],[160,'Family and Personal'],[194,'Honors and Credentials'],[198,'Milestones']];
-// Videos: a file plays inside the book. A Facebook reel plays here where the host allows it, and opens on Facebook where it does not.
-const links={81:{file:'toty.mp4',name:'Chapel Hill ISD Teacher of the Year'},116:{reel:'531693163022100',name:'State send-off, October 2024'},118:{reel:'908284404104858',name:'State contest, October 29, 2024'}};
-const embeds=false; // these two reels are friends-only, so Facebook will not play them inside another site
+// Videos by page. `drive` plays from Google Drive (the file must be shared as "anyone with the link"), `file` plays from this project, `reel` opens on Facebook.
+const links={
+  66:[{drive:'1FWvo1g14lWxD2o9upqkMuyd3pCWXzt4Q',name:'How to Get Oriented to Your New Campus'}],
+  70:[{drive:'106ahEghHaLEEI72JJ60VT_SfUy_NhkwJ',name:'Christmas by the fountain'},{drive:'1FFa0fd2xqM1xc1xO_HqGfaJ3x8NH73S7',name:'Christmas in the dining room'}],
+  75:[{drive:'19QqqmZmvHrhIBp4s8KiUm6OMCrggaTGS',name:'Salley Gardens, town hall performance, 2022'}],
+  76:[{drive:'18q1LlD-a1GTeilE6zscAEu3NBPgdGKMZ',name:'Chapel Hill Junior High Teacher of the Year'}],
+  81:[{file:'toty.mp4',name:'Chapel Hill ISD Teacher of the Year'}],
+  97:[{drive:'1mISJ7QRs-mHdW3wHeMob4BdopLOTVVzN',name:'Arts Teaching Excellence, Middle School'}],
+  104:[{drive:'1nBtblVx3zJE8FStMzV40Tzz5MHpnQIQx',name:'Rippling Watercolors'},{drive:'16jLjqgqEITWPybuILTpF9_JNdoegUq-n',name:'The Red Cape'},{drive:'1Bmun-klY8__dqHRZ0cZJPEKA1s-mVj8k',name:'La Madre de los Gatos'}],
+  116:[{reel:'531693163022100'}],118:[{reel:'908284404104858'}]};
 const src=n=>`p/${String(n).padStart(3,'0')}.webp`, ok=n=>n>=1&&n<=N, cache={};
 let cur=1, two=true, busy=false;
+let want=true; try{want=localStorage.getItem('book-view')!=='one'}catch{} // two facing pages unless the reader picks one
 
 $('chap').innerHTML=chapters.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
 const load=n=>ok(n)?cache[n]??=new Promise(r=>{const i=new Image;i.onload=()=>i.decode().then(r,r);i.onerror=()=>{delete cache[n];r()};i.src=src(n)}):0;
 const paint=(e,n)=>{e.hidden=!ok(n);e.style.backgroundImage=ok(n)?`url(${src(n)})`:'none';
   if(e===$('L')||e===$('R')){e.setAttribute('aria-label',ok(n)?`Page ${n}`:'');
-    const v=links[n], u=v?.reel&&`https://www.facebook.com/reel/${v.reel}`;
-    e.innerHTML=!v?'':u&&!embeds?`<a class="play" href="${u}" target="_blank" rel="noopener">Watch on Facebook</a>`:`<button class="play" data-v="${n}">Play the video</button>`}};
+    const v=links[n], t=!v?'':v[0].reel?'Watch on Facebook':v.length>1?`Play ${v.length} videos`:'Play the video';
+    e.innerHTML=!v?'':v[0].reel?`<a class="play" href="https://www.facebook.com/reel/${v[0].reel}" target="_blank" rel="noopener" aria-label="${t}"><b>${t}</b></a>`:`<button class="play" data-v="${n}" aria-label="${t}"><b>${t}</b></button>`}};
 // In two-page view the left page is even. Page 1 stands alone, and so does the last page.
 const left=n=>n-n%2, pair=n=>two?[left(n),left(n)+1]:[0,n], step=()=>two?2:1;
 const shift=n=>{const[a,b]=pair(n);book.style.transform=two?`translateX(${!ok(a)?-25:!ok(b)?25:0}%)`:''};
@@ -143,10 +155,12 @@ const fwd=()=>go(two?left(cur)+2:cur+1), rev=()=>go(two?Math.max(1,left(cur)-2):
 
 function size(){
   const w=stage.clientWidth-24, h=stage.clientHeight-24, was=two;
-  two=w>h*1.05&&w>640; book.className=two?'two':'one';
+  two=want; $('view').textContent=two?'One page':'Two pages';
   const r=two?17/11:8.5/11, H=Math.min(h,w/r); book.style.height=H+'px'; book.style.width=H*r+'px';
+  book.className=(two?'two':'one')+(H*8.5/11<330?' tiny':'');
   if(was!==two&&!busy)show(cur); else shift(cur);
 }
+$('view').onclick=()=>{if(busy)return;want=!want;try{localStorage.setItem('book-view',want?'two':'one')}catch{}size()};
 $('next').onclick=fwd; $('prev').onclick=rev;
 $('at').onchange=e=>go(+e.target.value);
 $('at').oninput=e=>$('no').textContent=`Page ${e.target.value}`;
@@ -167,10 +181,14 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='PageDown')fwd(); if(e.key==='ArrowLeft'||e.key==='PageUp')rev();
   if(e.key==='Home')go(1); if(e.key==='End')go(N);
 });
+const film=(v,k)=>{
+  const c=v[k];
+  $('reel').innerHTML=(c.file?`<video src="${c.file}" controls autoplay playsinline></video>`:`<iframe allow="autoplay;fullscreen" allowfullscreen title="${c.name}" src="https://drive.google.com/file/d/${c.drive}/preview"></iframe>`)+(v.length>1?`<nav>${v.map((x,i)=>`<button aria-pressed="${i===k}">${x.name}</button>`).join('')}</nav>`:`<p>${c.name}</p>`);
+  $('reel').querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>film(v,i));
+};
 stage.addEventListener('click',e=>{
   const v=links[e.target.closest('button.play')?.dataset.v]; if(!v)return;
-  $('reel').innerHTML=(v.file?`<video src="${v.file}" controls autoplay playsinline></video>`:`<iframe allow="autoplay;fullscreen;encrypted-media" allowfullscreen title="${v.name}" src="https://www.facebook.com/plugins/video.php?autoplay=1&show_text=false&href=${encodeURIComponent('https://www.facebook.com/reel/'+v.reel)}"></iframe>`)+`<p>${v.name}${v.reel?` · <a href="https://www.facebook.com/reel/${v.reel}" target="_blank" rel="noopener">Open on Facebook</a>`:''}</p>`;
-  $('film').classList.add('on'); $('cut').focus();
+  film(v,0); $('film').classList.add('on'); $('cut').focus();
 });
 const cut=()=>{$('film').classList.remove('on');$('reel').innerHTML=''};
 $('cut').onclick=cut;
